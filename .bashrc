@@ -10,7 +10,7 @@ set -o vi
 
 # ~~~~~~~~~~~~~~~ Environment Variables ~~~~~~~~~~~~~~~~~~~~~~~~
 
-export VISUAL=code
+export VISUAL=nvim
 export EDITOR=nvim
 
 # config
@@ -59,18 +59,21 @@ alias sourceTmux="tmux source $CONFIG/tmux/.tmux.conf"
 # Source bash
 alias sbrc="source ~/.bashrc"
 
-# Search Aliases 
+# Search Aliases
 alias fman="compgen -c | fzf | xargs man"
 alias frepo="ls $REPOS | fzf"
 
-# Naviation Aliases 
+# Naviation Aliases
 alias grepo='cd $REPOS/"$(frepo)"'
 
 # ~~~~~~~~~~~~~~~ Completion ~~~~~~~~~~~~~~~~~~~~~~~~
 
 # brew
 if [[ "$OSTYPE" == "darwin"* ]]; then
-	[[ -r "/opt/homebrew/etc/profile.d/bash_completion.sh" ]] && . "/opt/homebrew/etc/profile.d/bash_completion.sh"
+  [[ -r "/opt/homebrew/etc/profile.d/bash_completion.sh" ]] && . "/opt/homebrew/etc/profile.d/bash_completion.sh"
 fi
 
 eval "$(starship init bash)"
+eval "$(fzf --bash)"
+export PATH="$HOME/.local/bin:$PATH"
+export PATH="$PATH:$(go env GOPATH)/bin"
